@@ -1,6 +1,5 @@
 package com.aquilax.dunkler_falk
 
-import android.app.Activity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricPrompt
@@ -12,7 +11,7 @@ actual open class BiometricManager(
     private val activity: FragmentActivity
 ){
     private val resChannel = Channel<BiometricResult>()
-    public val promptResult = resChannel.receiveAsFlow()
+    actual val result = resChannel.receiveAsFlow()
 
     actual fun showBiometricPrompt(title: String, description: String) {
         val manager = BiometricManager.from(activity)
@@ -64,7 +63,7 @@ actual open class BiometricManager(
         )
         prompt.authenticate(promptInfo.build())
     }
-    sealed interface BiometricResult {
+    actual sealed interface BiometricResult {
         data object HardwareUnavaliable: BiometricResult
         data object Unsuported: BiometricResult
         data class AuthError(val error: String): BiometricResult

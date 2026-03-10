@@ -8,6 +8,6 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "DunklerFalke",
     ) {
-        App()
+        App(BiometricManager(null))
     }
 }

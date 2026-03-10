@@ -21,7 +21,7 @@ import dunklerfalke.composeapp.generated.resources.compose_multiplatform
 fun App(biometricPrompt: BiometricManager) {
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
-        //val authResult by biometricPrompt.promptResult.collectAsState(initial = null)
+        val authResult by biometricPrompt.result.collectAsState(initial = null)
 
 
         Box(
